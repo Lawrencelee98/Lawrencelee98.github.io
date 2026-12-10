@@ -737,7 +737,7 @@
 										<span class="icon"><img class="svg" src="img/svg/web.svg" alt="" /></span>
 										<div class="short">
 											<h3>GitHub</h3>
-											<span><a href="https://github.com/Lawrencelee98" target="_blank" rel="noopener">github.com/Lawrencelee98</a></span>
+											<span><a href="https://github.com/Lawrencelee98" target="_blank" rel="noopener">@Lawrencelee98</a></span>
 										</div>
 									</div>
 								</li>
@@ -751,27 +751,6 @@
 									</div>
 								</li>
 							</ul>
-						</div>
-						<div class="right">
-							<div class="fields">
-								<form id="contact_form" class="contact_form" autocomplete="off" onsubmit="return submit_message();">
-									<div class="empty_notice"><span>Please fill in your name, email and message.</span></div>
-									<div class="input_list">
-										<ul>
-											<li><input id="name" type="text" placeholder="Your Name" /></li>
-											<li><input id="email" type="email" placeholder="Your Email" /></li>
-											<li class="full"><input id="subject" type="text" placeholder="Subject" /></li>
-										</ul>
-									</div>
-									<div class="message_area">
-										<textarea id="message" placeholder="Your message here"></textarea>
-									</div>
-									<div class="iknow_tm_button">
-										<a href="#" onclick="return submit_message();">Send Message</a>
-									</div>
-									<p class="form_note">This opens your mail app with the message filled in. No servers, no tracking, no database for me to secure.</p>
-								</form>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -815,25 +794,6 @@
 <script src="js/init.js"></script>
 <script>
 	document.getElementById("year").textContent = new Date().getFullYear();
-
-	// GitHub Pages is static hosting, so the form hands the message to the visitor's mail app.
-	function submit_message(){
-		var name = document.getElementById("name").value.trim();
-		var email = document.getElementById("email").value.trim();
-		var subject = document.getElementById("subject").value.trim();
-		var message = document.getElementById("message").value.trim();
-
-		if(!name || !email || !message){
-			jQuery("#contact_form .empty_notice").slideDown(500).delay(2000).slideUp(500);
-			return false;
-		}
-
-		var body = message + "\n\n— " + name + " (" + email + ")";
-		window.location.href = "mailto:l.ee.ov98@gmail.com"
-			+ "?subject=" + encodeURIComponent(subject || ("Hello from " + name))
-			+ "&body=" + encodeURIComponent(body);
-		return false;
-	}
 </script>
 <!-- /SCRIPTS -->
 

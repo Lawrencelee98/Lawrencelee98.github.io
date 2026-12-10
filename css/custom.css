@@ -66,14 +66,24 @@
 	margin: 0 0 15px 20px;
 }
 
-/* Contact form: phone field removed, keep the grid tidy */
-.iknow_tm_contact .contact_form .input_list ul li.full{
+/* Contact: no form, so the three contact items sit in one row */
+.iknow_tm_contact .wrapper .left{
 	width: 100%;
+	padding-right: 0;
 }
-.iknow_tm_contact .form_note{
-	margin-top: 15px;
-	font-size: 14px;
-	color: #888;
+.iknow_tm_contact .wrapper .left ul{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 30px;
+}
+.iknow_tm_contact .wrapper .left ul li{
+	width: auto;
+	flex: 1 1 260px;
+	margin: 0;
+}
+.iknow_tm_contact .wrapper .left ul li .list_inner .short{
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 /* Paragraph spacing in About and Resume texts */
