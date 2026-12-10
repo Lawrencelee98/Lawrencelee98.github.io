@@ -98,3 +98,102 @@
 	text-decoration: none;
 	border-bottom: 1px dashed rgba(255,255,255,.6);
 }
+
+/* ---------- Contact: a cat guarding the email address ---------- */
+.mail_guard{
+	position: relative;
+	display: inline-block;
+	width: 270px;
+	max-width: 100%;
+	height: 34px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+.mail_guard .mail_text{
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	white-space: nowrap;
+	filter: blur(5px);
+	opacity: .6;
+	transition: filter .35s .15s, opacity .35s .15s;
+}
+.mg_cat{
+	position: absolute;
+	left: -4px;
+	top: -12px;
+	width: 274px;
+	height: 55px;
+	overflow: visible;
+	pointer-events: none;
+}
+.mg_cat .arm rect,
+.mg_cat .face_bg,
+.mg_cat .ear{ fill: #ffb324; stroke: #5a3a12; stroke-width: 1.6; }
+.mg_cat .paw{ fill: #ffd27a; stroke: #5a3a12; stroke-width: 1.6; }
+.mg_cat .ear_in{ fill: #ff9aa2; }
+.mg_cat .bean{ fill: #ff9aa2; }
+.mg_cat .stripe{ stroke: #e08a10; stroke-width: 3; stroke-linecap: round; fill: none; }
+.mg_cat .blush{ fill: #ff9aa2; opacity: .7; }
+.mg_cat .line{ fill: none; stroke: #3a2a1a; stroke-width: 2; stroke-linecap: round; }
+.mg_cat .eye{ fill: #3a2a1a; }
+.mg_cat .shine{ fill: #fff; }
+.mg_cat .mouth{ fill: #3a2a1a; }
+.mg_cat .whisker{ stroke: #5a3a12; stroke-width: 1.1; stroke-linecap: round; opacity: .7; }
+.mg_cat .bang{ font: 800 20px Poppins, sans-serif; fill: #ff451b; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .25s cubic-bezier(.3,1.8,.5,1); }
+
+.mg_cat .arm{
+	transform-box: fill-box;
+	transform-origin: 100% 50%;
+	transition: transform .45s cubic-bezier(.6,-0.3,.3,1.3);
+}
+.mg_cat .head{
+	transform-box: fill-box;
+	transform-origin: 50% 90%;
+	transition: transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+.mg_cat .face_caught{ opacity: 0; transition: opacity .15s; }
+.mg_cat .face_smug{ transition: opacity .15s; }
+
+/* Idle: the paw pats the address now and then */
+.mail_guard:not(:hover):not(.revealed):not(:focus-within) .mg_cat .arm{ animation: mg_pat 4s 1.5s infinite; }
+@keyframes mg_pat{
+	0%, 86%, 100%{ transform: none; }
+	90%{ transform: translateY(-3px) rotate(-1.5deg); }
+	94%{ transform: none; }
+}
+
+/* Revealed: hover, keyboard focus, or a tap on touch screens */
+.mail_guard:hover .mail_text,
+.mail_guard:focus-within .mail_text,
+.mail_guard.revealed .mail_text{ filter: none; opacity: 1; }
+.mail_guard:hover .mg_cat .arm,
+.mail_guard:focus-within .mg_cat .arm,
+.mail_guard.revealed .mg_cat .arm{ transform: scaleX(.04); }
+.mail_guard:hover .mg_cat .head,
+.mail_guard:focus-within .mg_cat .head,
+.mail_guard.revealed .mg_cat .head{ transform: translateY(-4px) rotate(-8deg); }
+.mail_guard:hover .mg_cat .face_smug,
+.mail_guard:focus-within .mg_cat .face_smug,
+.mail_guard.revealed .mg_cat .face_smug{ opacity: 0; }
+.mail_guard:hover .mg_cat .face_caught,
+.mail_guard:focus-within .mg_cat .face_caught,
+.mail_guard.revealed .mg_cat .face_caught{ opacity: 1; }
+.mail_guard:hover .mg_cat .bang,
+.mail_guard:focus-within .mg_cat .bang,
+.mail_guard.revealed .mg_cat .bang{ opacity: 1; transform: none; }
+
+.mail_hint{
+	display: block;
+	margin-top: 4px;
+	font-size: 13px;
+	font-style: italic;
+	color: #aaa;
+	transition: opacity .3s;
+}
+.mail_hint.done{ opacity: 0; }
+
+@media (prefers-reduced-motion: reduce){
+	.mg_cat .arm, .mg_cat .head{ animation: none !important; transition: none; }
+}
