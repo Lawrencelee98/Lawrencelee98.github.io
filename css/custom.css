@@ -1,0 +1,90 @@
+/* Site-specific additions on top of the iknow template */
+
+/* Certifications list inside the resume's right column */
+.iknow_tm_resume .right .info_list{
+	margin-bottom: 62px;
+}
+.iknow_tm_resume .right .info_list ul li .short .job h3{
+	font-size: 21px;
+}
+.iknow_tm_resume .right .info_list ul li{
+	margin-bottom: 30px;
+}
+
+/* Toolbox: grouped skill tags instead of percentage bars */
+.lt_toolbox{
+	width: 100%;
+	float: left;
+	margin-top: 38px;
+}
+.lt_toolbox .group{
+	width: 100%;
+	float: left;
+	margin-bottom: 26px;
+}
+.lt_toolbox .group:last-child{
+	margin-bottom: 0;
+}
+.lt_toolbox .group h4{
+	font-size: 17px;
+	font-weight: 700;
+	margin-bottom: 12px;
+}
+.lt_toolbox .tags{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+}
+.lt_toolbox .tags li{
+	margin: 0;
+	font-size: 15px;
+	color: #555;
+	border: 1px solid #dddddd;
+	border-radius: 50px;
+	padding: 5px 16px 4px 16px;
+	line-height: 1.6;
+}
+.lt_toolbox .tags li.hl{
+	color: #ff451b;
+	border-color: #ffc6b8;
+}
+.lt_toolbox .footnote{
+	width: 100%;
+	float: left;
+	margin-top: 26px;
+	font-style: italic;
+	color: #888;
+}
+
+/* Modal text for the "What I Do" cards */
+.service_informations .description p{
+	margin-bottom: 15px;
+}
+.service_informations .description ul{
+	margin: 0 0 15px 20px;
+}
+
+/* Contact form: phone field removed, keep the grid tidy */
+.iknow_tm_contact .contact_form .input_list ul li.full{
+	width: 100%;
+}
+.iknow_tm_contact .form_note{
+	margin-top: 15px;
+	font-size: 14px;
+	color: #888;
+}
+
+/* Paragraph spacing in About and Resume texts */
+.iknow_tm_about .text p + p,
+.iknow_tm_resume .text p + p{
+	margin-top: 15px;
+}
+
+/* Links inside the orange About card */
+.iknow_tm_about .details ul li span a{
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px dashed rgba(255,255,255,.6);
+}
