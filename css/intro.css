@@ -64,6 +64,14 @@
 .lt_intro.granted .ring{ animation: lt_ring .7s ease-out forwards; }
 @keyframes lt_ring{ 0%{ opacity: .9; transform: scale(.6); } 100%{ opacity: 0; transform: scale(2.2); } }
 
+/* Authentication "fails" first: shield turns red and shakes */
+.lt_intro.denied .shp{ stroke: #ff5f56; filter: drop-shadow(0 0 6px #ff5f56) drop-shadow(0 0 18px rgba(255,95,86,.5)); }
+.lt_intro.denied .lock rect{ fill: #ff5f56; filter: drop-shadow(0 0 8px rgba(255,95,86,.5)); }
+.lt_intro.denied .shackle{ stroke: #ff5f56; }
+.lt_intro.denied .sh{ animation: lt_shake .45s; }
+@keyframes lt_shake{ 0%,100%{ transform: none; } 20%{ transform: translateX(-10px); } 40%{ transform: translateX(9px); } 60%{ transform: translateX(-6px); } 80%{ transform: translateX(4px); } }
+.lt_intro .shp, .lt_intro .lock rect, .lt_intro .shackle{ transition: stroke .25s, fill .25s; }
+
 /* Terminal */
 .lt_intro pre{
 	margin: 0;
@@ -96,7 +104,7 @@
 .lt_intro.out .skip{ opacity: 0; }
 
 @media (max-width: 600px){
-	.lt_intro pre{ font-size: 11.5px; }
+	.lt_intro pre{ font-size: clamp(9.5px, 3.1vw, 11.5px); }
 	.lt_intro .acc{ font-size: 18px; }
 	.lt_intro .sh{ width: 96px; height: 112px; }
 }

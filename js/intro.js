@@ -14,44 +14,22 @@
 	if(reduced || seen || !document.body) return;
 	try { sessionStorage.setItem(SEEN_KEY, '1'); } catch(e) {}
 
-	// [label, status, class]  ok = cyan, warn = yellow, err = red
-	// Everyday life, the further from IT the better.
-	var LIFE = [
-		['folding a fitted sheet', 'FAILED', 'err'],
-		['finding matching socks', '1 of 2', 'warn'],
-		['untangling earphones', '42%', 'warn'],
-		['negotiating with the cat', 'LOST', 'err'],
-		['calling mom back', 'PENDING', 'warn'],
-		['assembling flat-pack shelf', '2 screws left', 'warn'],
-		['cooking dinner', 'SMOKE DETECTED', 'err'],
-		['going to the gym', 'tomorrow', 'warn'],
-		['catching the last train', 'MISSED', 'err'],
-		['watering the cactus', 'probably alive', 'warn'],
-		['parallel parking', 'OK (3rd try)', 'ok'],
-		['eating just one chip', 'IMPOSSIBLE', 'err'],
-		['feeding the cat', 'DONE (again)', 'ok'],
-		['brewing coffee', 'OK', 'ok']
+	// The story: the visitor wants in, the boss is busy, so the system sneaks them in.
+	// What the boss is up to is picked at random; earning tokens comes up most often.
+	var BOSS = [
+		'out earning tokens', 'out earning tokens', 'out earning tokens',
+		'feeding the cat',
+		'losing to a bedsheet',
+		'burning dinner',
+		'napping in a meeting',
+		'arguing with an AI',
+		'at the gym, allegedly',
+		'hunting for a sock'
 	];
-	// A little bit of the day job.
-	var WORK = [
-		['auditing cat\'s permissions', 'ROOT (?!)', 'err'],
-		['applying least privilege', 'even to myself', 'ok'],
-		['fixing bugs', '1 fixed, 2 created', 'warn'],
-		['rotating secrets', '********', 'ok'],
-		['sudo make me a sandwich', 'OK', 'ok'],
-		['turning it off and on again', 'OK', 'ok'],
-		['asking an LLM for the password', 'DENIED', 'err']
-	];
+	var boss = BOSS[Math.random() * BOSS.length | 0];
 
-	function shuffle(a){
-		a = a.slice();
-		for(var i = a.length - 1; i > 0; i--){ var j = Math.random() * (i + 1) | 0; var t = a[i]; a[i] = a[j]; a[j] = t; }
-		return a;
-	}
-	function pad(label){ return label + ' ' + new Array(Math.max(3, 30 - label.length) + 1).join('.') + ' '; }
-
-	// Three life lines and one work line, in random order.
-	var lines = shuffle(shuffle(LIFE).slice(0, 3).concat(shuffle(WORK).slice(0, 1)));
+	var COL = window.innerWidth < 600 ? 25 : 30; // shorter dot leaders on phones so statuses fit on one line
+	function pad(label){ return label + ' ' + new Array(Math.max(3, COL - label.length) + 1).join('.') + ' '; }
 
 	var timers = [];
 	function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
@@ -130,13 +108,17 @@
 	});
 	at(160, function(){ out += '\n'; show(); });
 
-	lines.forEach(function(l){
-		at(60, function(){ out += '<span class="dim">&gt; ' + pad(l[0]) + '</span>'; show(); });
-		at(420, function(){ out += '<span class="' + l[2] + '">' + l[1] + '</span>\n'; show(); });
-	});
+	function step(label){ out += '<span class="dim">&gt; ' + pad(label) + '</span>'; show(); }
+	function status(text, cls){ out += '<span class="' + cls + '">' + text + '</span>\n'; show(); }
 
-	at(140, function(){ out += '<span class="dim">&gt; ' + pad('decrypting vault') + '</span>'; show(); o.classList.add('shield-on'); });
-	at(800, function(){ o.classList.add('granted'); out += '<span class="ok">OK</span>\n'; show(); });
-	at(120, function(){ out += '<span class="acc">ACCESS GRANTED</span>\n<span class="wel">Welcome, guest. Please don\'t touch prod.</span>'; show(); });
-	at(900, finish);
+	at(80,  function(){ step('checking on the boss'); });
+	at(650, function(){ status(boss, 'warn'); });
+	at(120, function(){ step('sneaking you in'); });
+	at(500, function(){ status('via the back door', 'ok'); });
+	at(120, function(){ step('running authentication'); o.classList.add('shield-on'); });
+	at(850, function(){ status('FAILED', 'err'); o.classList.add('denied'); });
+	at(650, function(){ step('meh, close enough'); });
+	at(500, function(){ status('letting you in', 'ok'); o.classList.remove('denied'); o.classList.add('granted'); });
+	at(150, function(){ out += '<span class="acc">ACCESS GRANTED</span>\n<span class="wel">Welcome, guest. The boss doesn\'t need to know.</span>'; show(); });
+	at(1000, finish);
 })();
