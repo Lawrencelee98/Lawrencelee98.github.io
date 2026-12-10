@@ -46,7 +46,8 @@ jQuery(document).ready(function(){
 	iknow_tm_menu_image_animation();
 	
 	
-	jQuery(window).load('body', function(){
+	// Was jQuery(window).load('body', ...), which in jQuery 3 fetches the URL "/body" (404) instead of waiting for page load
+	jQuery(window).on('load', function(){
 		iknow_tm_my_load();
 	});
 	
