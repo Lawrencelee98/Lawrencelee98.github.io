@@ -46,10 +46,22 @@ jQuery(document).ready(function(){
 	iknow_tm_menu_image_animation();
 	
 	
-	// Was jQuery(window).load('body', ...), which in jQuery 3 fetches the URL "/body" (404) instead of waiting for page load
-	jQuery(window).on('load', function(){
+	// Run once the page has loaded. This sits inside a jQuery ready handler, which jQuery 3 runs
+	// asynchronously, so the window 'load' event may already have fired by now (fast or cached
+	// loads). Waiting for it then would leave the preloader on screen forever.
+	// (The template used jQuery(window).load('body', ...), which actually fetches the URL "/body".)
+	var my_load_done = false;
+	function run_my_load(){
+		if(my_load_done) return;
+		my_load_done = true;
 		iknow_tm_my_load();
-	});
+	}
+	if(document.readyState === 'complete'){
+		run_my_load();
+	}else{
+		jQuery(window).on('load', run_my_load);
+	}
+	setTimeout(run_my_load, 8000); // safety net: never keep the preloader up longer than this
 	
 	jQuery(window).on('resize', function(){
 		iknow_tm_hero_height();
