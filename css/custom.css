@@ -197,3 +197,37 @@
 @media (prefers-reduced-motion: reduce){
 	.mg_cat .arm, .mg_cat .head{ animation: none !important; transition: none; }
 }
+
+/* ---------- About: photo + text, now that the info card is gone ---------- */
+.iknow_tm_about{
+	align-items: center;
+}
+.iknow_tm_about .left{
+	width: 40%;
+}
+.iknow_tm_about .left .image{
+	min-width: 0;
+	width: 100%;
+}
+.iknow_tm_about .right{
+	width: 60%;
+	padding-left: 70px;
+	top: 0;
+}
+@media (max-width: 1040px){
+	.iknow_tm_about .left{
+		width: 100%;
+		margin-top: 45px;
+	}
+	.iknow_tm_about .right{
+		width: 100%;
+		padding-left: 0;
+	}
+	.iknow_tm_about .left .image{
+		max-width: 420px;
+	}
+	.iknow_tm_about .left .image img,
+	.iknow_tm_about .left .image .main{
+		display: block;
+	}
+}

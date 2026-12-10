@@ -78,7 +78,7 @@
 	font: 15px/1.8 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 	color: var(--txt);
 	width: min(600px, 94vw);
-	min-height: calc(1.8em * 8);
+	min-height: calc(1.8em * 9);
 	white-space: pre-wrap;
 	text-shadow: 0 0 6px var(--c-dim);
 	transition: opacity .3s, transform .5s;

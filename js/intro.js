@@ -181,39 +181,54 @@
 		})();
 	})(o.querySelector('canvas'));
 
-	// Terminal script, built as a timeline of steps
+	// Terminal script, built as a timeline. Paced to feel like a real session rather than a rush:
+	// the command is "typed" by a human, the system prints its lines a bit faster, and it pauses to think.
 	var pre = o.querySelector('pre');
-	var out = '';
+	var out = '';                 // finished HTML
+	var partCls = null, partTxt = ''; // the span currently being typed
 	var cur = '<i class="cur"></i>';
-	function show(){ pre.innerHTML = out + cur; }
+	function esc(x){ return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+	function show(){
+		pre.innerHTML = out + (partCls !== null ? '<span class="' + partCls + '">' + esc(partTxt) + '</span>' : '') + cur;
+	}
 
-	var t = 200;
+	var t = 0;
 	function at(ms, fn){ t += ms; later(fn, t); }
-
-	at(0, function(){ out += '<span class="p">$ </span>'; show(); });
-	'ssh guest@lawrencelee.cool'.split('').forEach(function(c){
-		at(20, function(){ out += c; show(); });
-	});
-	at(160, function(){ out += '\n'; show(); });
-
-	function step(label){ out += '<span class="dim">&gt; ' + pad(label) + '</span>'; show(); }
-	function status(text, cls){ out += '<span class="' + cls + '">' + text + '</span>\n'; show(); }
-
+	function type(cls, text, speed, jitter){
+		at(0, function(){ partCls = cls; partTxt = ''; });
+		text.split('').forEach(function(c){
+			at(speed * (1 - jitter + Math.random() * 2 * jitter), function(){ partTxt += c; show(); });
+		});
+		at(0, function(){ out += '<span class="' + cls + '">' + esc(partTxt) + '</span>'; partCls = null; show(); });
+	}
+	function print(html){ at(0, function(){ out += html; show(); }); }
 	function has(stepDef, ev){ return (' ' + (stepDef[3] || '') + ' ').indexOf(' ' + ev + ' ') > -1; }
 
-	story.steps.forEach(function(sd, i){
-		var wait = has(sd, 'shield') ? 850 : (i === 0 ? 600 : 480);
-		at(i === 0 ? 80 : 130, function(){
-			step(sd[0]);
-			if(has(sd, 'shield')) o.classList.add('shield-on');
-		});
-		at(wait, function(){
-			status(sd[1], sd[2]);
+	var steps = [['connecting', 'encrypted, mostly', 'ok']].concat(story.steps);
+
+	at(0, show);                                   // blinking cursor on an empty screen
+	at(700, function(){});
+	print('<span class="p">$ </span>');
+	type('', 'ssh guest@lawrencelee.cool', 55, .5); // a person typing
+	at(450, function(){});                         // ...and pressing enter
+	print('\n');
+
+	steps.forEach(function(sd, i){
+		at(i === 0 ? 250 : 220, function(){});
+		if(has(sd, 'shield')) at(0, function(){ o.classList.add('shield-on'); });
+		type('dim', '> ' + sd[0] + ' ', 16, .3);
+		type('dim', pad(sd[0]).slice(sd[0].length + 1), 18, .2); // dot leaders, one by one
+		at(has(sd, 'shield') ? 1100 : 600, function(){
 			if(has(sd, 'deny')) o.classList.add('denied');
 			if(has(sd, 'grant')){ o.classList.remove('denied'); o.classList.add('shield-on', 'granted'); }
 		});
-		if(has(sd, 'deny')) at(350, function(){}); // let the failure sink in
+		print('<span class="' + sd[2] + '">' + esc(sd[1]) + '</span>\n');
+		if(has(sd, 'deny')) at(800, function(){}); // let the failure sink in
 	});
-	at(150, function(){ out += '<span class="acc">ACCESS GRANTED</span>\n<span class="wel">' + story.welcome + '</span>'; show(); });
-	at(1000, finish);
+
+	at(450, function(){});
+	print('<span class="acc">ACCESS GRANTED</span>\n');
+	at(500, function(){});
+	type('wel', story.welcome, 28, .3);
+	at(1700, finish);
 })();
