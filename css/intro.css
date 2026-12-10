@@ -1,0 +1,102 @@
+/* Opening animation: terminal boot + shield unlock (cyber cyan) */
+
+.lt_intro{
+	--c: #00e5ff;
+	--c-dim: rgba(0,229,255,.45);
+	--c-faint: rgba(0,229,255,.16);
+	--txt: #bff6ff;
+	--bg: #02060a;
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	overflow: hidden;
+	cursor: pointer;
+	background: var(--bg);
+	transition: background-color .7s .15s;
+}
+.lt_intro.out{ background-color: transparent; pointer-events: none; }
+
+.lt_intro canvas{ position: absolute; inset: 0; opacity: .28; transition: opacity .3s; }
+.lt_intro.out canvas{ opacity: 0; }
+
+.lt_intro .scan{
+	position: absolute; inset: 0; pointer-events: none;
+	background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.28) 3px);
+	animation: lt_flicker 3s infinite steps(1);
+	transition: opacity .3s;
+}
+.lt_intro .vignette{
+	position: absolute; inset: 0; pointer-events: none;
+	background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%);
+	transition: opacity .3s;
+}
+.lt_intro.out .scan, .lt_intro.out .vignette{ opacity: 0; }
+@keyframes lt_flicker{ 0%{opacity:1} 48%{opacity:.85} 50%{opacity:1} 92%{opacity:.9} }
+
+.lt_intro .stack{
+	position: absolute; inset: 0;
+	display: flex; flex-direction: column; align-items: center; justify-content: center;
+	gap: 26px; padding: 0 3vw;
+}
+
+/* Shield */
+.lt_intro .sh{ width: 120px; height: 140px; overflow: visible; opacity: 0; transition: opacity .2s, transform .85s cubic-bezier(.7,0,.3,1); }
+.lt_intro.shield-on .sh{ opacity: 1; }
+.lt_intro.out .sh{ transform: scale(26); opacity: 0; transition: transform .85s cubic-bezier(.7,0,.3,1), opacity .5s .35s; }
+.lt_intro .shp{
+	fill: transparent; stroke: var(--c); stroke-width: 3;
+	stroke-dasharray: 420; stroke-dashoffset: 420;
+	filter: drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 18px var(--c-dim));
+}
+.lt_intro.shield-on .shp{ animation: lt_draw .6s ease-out forwards; }
+.lt_intro.granted .shp{ animation: lt_draw .6s ease-out forwards, lt_pulse .5s ease-out; }
+@keyframes lt_draw{ to{ stroke-dashoffset: 0; } }
+@keyframes lt_pulse{ 0%{ fill: var(--c-faint); } 100%{ fill: transparent; } }
+.lt_intro .lock{ opacity: 0; }
+.lt_intro.shield-on .lock{ animation: lt_fadein .25s .45s forwards; }
+.lt_intro .lock rect{ fill: var(--c); filter: drop-shadow(0 0 8px var(--c-dim)); }
+.lt_intro .lock circle{ fill: var(--bg); }
+.lt_intro .shackle{ fill: none; stroke: var(--c); stroke-width: 6; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; }
+.lt_intro.granted .shackle{ animation: lt_unlock .3s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes lt_unlock{ to{ transform: translateY(-8px) rotate(28deg); } }
+@keyframes lt_fadein{ to{ opacity: 1; } }
+.lt_intro .ring{ fill: none; stroke: var(--c); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lt_intro.granted .ring{ animation: lt_ring .7s ease-out forwards; }
+@keyframes lt_ring{ 0%{ opacity: .9; transform: scale(.6); } 100%{ opacity: 0; transform: scale(2.2); } }
+
+/* Terminal */
+.lt_intro pre{
+	margin: 0;
+	font: 15px/1.8 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	color: var(--txt);
+	width: min(600px, 94vw);
+	min-height: calc(1.8em * 8);
+	white-space: pre-wrap;
+	text-shadow: 0 0 6px var(--c-dim);
+	transition: opacity .3s, transform .5s;
+	background: none; border: 0; padding: 0;
+}
+.lt_intro.out pre{ opacity: 0; transform: translateY(20px); }
+.lt_intro .p{ color: var(--c); }
+.lt_intro .dim{ opacity: .6; }
+.lt_intro .ok{ color: var(--c); font-weight: 700; }
+.lt_intro .warn{ color: #ffd166; font-weight: 700; text-shadow: 0 0 6px rgba(255,209,102,.5); }
+.lt_intro .err{ color: #ff5f56; font-weight: 700; text-shadow: 0 0 6px rgba(255,95,86,.5); }
+.lt_intro .acc{ display: inline-block; margin-top: 6px; color: var(--c); font-weight: 800; font-size: 22px; letter-spacing: .06em; text-shadow: 0 0 10px var(--c), 0 0 28px var(--c-dim); }
+.lt_intro .wel{ color: #fff; }
+.lt_intro .cur{ display: inline-block; width: 9px; height: 17px; background: var(--c); vertical-align: -3px; box-shadow: 0 0 8px var(--c); animation: lt_blink .8s steps(1) infinite; }
+@keyframes lt_blink{ 50%{ opacity: 0; } }
+
+.lt_intro .skip{
+	position: absolute; right: 22px; bottom: 18px;
+	font: 12px ui-monospace, Menlo, Consolas, monospace;
+	color: var(--c); opacity: .55; letter-spacing: .1em;
+	transition: opacity .3s;
+}
+.lt_intro.out .skip{ opacity: 0; }
+
+@media (max-width: 600px){
+	.lt_intro pre{ font-size: 11.5px; }
+	.lt_intro .acc{ font-size: 18px; }
+	.lt_intro .sh{ width: 96px; height: 112px; }
+}
